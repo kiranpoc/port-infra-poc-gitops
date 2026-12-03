@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import requests
 import os
 import json
@@ -51,9 +53,13 @@ def upsert_blueprint(access_token, blueprint):
 if __name__ == "__main__":
     access_token = get_access_token(CLIENT_ID, CLIENT_SECRET)
 
-    with open("port-infra/resources/blueprints/service_request.json", "r") as f:
-        blueprint = json.load(f)
+    blueprints_dir = Path("port-infra/resources/blueprints")
 
-    print(f"Upserting blueprint: {blueprint['identifier']}")    
-    
-    upsert_blueprint(access_token, blueprint)
+    for json_file in blueprints_dir.glob("*.json"):
+        
+        with open(json_file, "r") as f:
+            blueprint = json.load(f)
+
+        print(f"Upserting blueprint: {blueprint['identifier']}")    
+        
+        upsert_blueprint(access_token, blueprint)

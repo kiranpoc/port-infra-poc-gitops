@@ -1,0 +1,19 @@
+{
+  "identifier": "test-blueprint1",
+  "description": "test blueprint 1",
+  "title": "test-blueprint1",
+  "icon": "Servicenow",
+  "schema": {
+    "properties": {
+      "status": {
+        "type": "string",
+        "title": "Status"
+      }
+    },
+    "required": []
+  },
+  "mirrorProperties": {},
+  "calculationProperties": {},
+  "aggregationProperties": {},
+  "relations": {}
+}
