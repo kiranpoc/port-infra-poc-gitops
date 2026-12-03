@@ -1,6 +1,9 @@
 
 name: Deploy Port Resources
 
+on:
+  workflow_dispatch:
+
 env:
   PORT_API_URL: "https://api.port.io/v1"
 
@@ -15,7 +18,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.15'
+          python-version: '3.11'
 
       - name: Install dependencies
         run: |
@@ -25,5 +28,6 @@ jobs:
         env:
           PORT_CLIENT_ID: ${{ secrets.PORT_CLIENT_ID }}
           PORT_CLIENT_SECRET: ${{ secrets.PORT_CLIENT_SECRET }}
+          PORT_API_URL: ${{ env.PORT_API_URL }}
         run: |
-          python script.py
+          python scripts/deploy-resources.py
