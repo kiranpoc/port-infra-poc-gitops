@@ -1,0 +1,44 @@
+{
+  "identifier": "service_request_score",
+  "title": "Service Request Score",
+  "rules": [
+    {
+      "identifier": "gold",
+      "level": "Gold",
+      "query": {
+        "combinator": "and",
+        "conditions": [
+          {
+            "value": "Approved",
+            "operator": "=",
+            "property": "status"
+          }
+        ]
+      },
+      "title": "gold",
+      "properties": {
+        "of_entities_passed": 100,
+        "entities_tested": 8,
+        "entities_passed": 8
+      }
+    }
+  ],
+  "levels": [
+    {
+      "color": "paleBlue",
+      "title": "Basic"
+    },
+    {
+      "color": "bronze",
+      "title": "Bronze"
+    },
+    {
+      "color": "silver",
+      "title": "Silver"
+    },
+    {
+      "color": "gold",
+      "title": "Gold"
+    }
+  ]
+}
