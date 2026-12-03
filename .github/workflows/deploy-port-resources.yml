@@ -32,4 +32,4 @@ jobs:
           PORT_CLIENT_SECRET: ${{ secrets.PORT_CLIENT_SECRET }}
           PORT_API_URL: ${{ env.PORT_API_URL }}
         run: |
-          python scripts/deploy-resources.py
+          python port-infra/scripts/deploy-resources.py
