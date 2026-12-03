@@ -1,0 +1,37 @@
+
+name: Deploy Port Pre-Production Resources
+
+on:
+  push:
+    branches:
+      - develop
+
+env:
+  PORT_API_URL: "https://api.port.io/v1"
+
+jobs:
+  deploy-port-pre-prod-resources:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.15'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Run Python script
+        env:
+          PORT_CLIENT_ID: ${{ secrets.PORT_CLIENT_ID }}
+          PORT_CLIENT_SECRET: ${{ secrets.PORT_CLIENT_SECRET }}
+          PORT_API_URL: ${{ env.PORT_API_URL }}
+        run: |
+          python 
+          
+          port-infra/scripts/deploy-resource.py

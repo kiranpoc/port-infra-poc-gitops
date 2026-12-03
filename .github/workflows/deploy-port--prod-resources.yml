@@ -1,16 +1,16 @@
 
-name: Deploy Port Resources
+name: Deploy Port PROD Resources
 
 on:
   push:
     branches:
-      - develop
+      - main
 
 env:
   PORT_API_URL: "https://api.port.io/v1"
 
 jobs:
-  deploy-port-resources:
+  deploy-port-prod-resources:
     runs-on: ubuntu-latest
     
     steps:
@@ -28,8 +28,10 @@ jobs:
 
       - name: Run Python script
         env:
-          PORT_CLIENT_ID: ${{ secrets.PORT_CLIENT_ID }}
+          PORT_CLIENT_ID: ${{ secrets.PORT_PROD_CLIENT_ID }}
           PORT_CLIENT_SECRET: ${{ secrets.PORT_CLIENT_SECRET }}
           PORT_API_URL: ${{ env.PORT_API_URL }}
         run: |
-          python port-infra/scripts/deploy-resource.py
+          python 
+          
+          port-infra/scripts/deploy-resource.py
