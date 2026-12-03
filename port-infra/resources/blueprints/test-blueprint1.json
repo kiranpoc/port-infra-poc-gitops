@@ -8,6 +8,10 @@
       "status": {
         "type": "string",
         "title": "Status"
+      },
+      "type": {
+        "type": "string",
+        "title": "Type"
       }
     },
     "required": []
