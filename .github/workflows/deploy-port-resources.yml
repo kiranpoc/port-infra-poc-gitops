@@ -2,7 +2,9 @@
 name: Deploy Port Resources
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - develop
 
 env:
   PORT_API_URL: "https://api.port.io/v1"
