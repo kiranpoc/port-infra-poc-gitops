@@ -1,0 +1,24 @@
+{
+  "identifier": "service_request",
+  "description": "New Service request",
+  "title": "Service Request",
+  "icon": "Servicenow",
+  "schema": {
+    "properties": {
+      "request_number": {
+        "type": "string",
+        "title": "Request Number",
+        "default": "REQ-0001"
+      },
+      "status": {
+        "type": "string",
+        "title": "Status"
+      }
+    },
+    "required": []
+  },
+  "mirrorProperties": {},
+  "calculationProperties": {},
+  "aggregationProperties": {},
+  "relations": {}
+}
