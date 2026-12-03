@@ -19,8 +19,41 @@ def get_access_token(client_id: str, client_secret: str) -> str:
     response.raise_for_status()
     return response.json()["accessToken"]
 
+def upsert_blueprint(access_token, blueprint):
+    identifier = blueprint["identifier"]
+
+    headers = {
+        "Authorization": f"Bearer {access_token}",
+        "Content-Type": "application/json"
+    }
+
+    response = requests.get(
+        f"https://api.getport.io/v1/blueprints/{identifier}",
+        headers=headers
+    )
+
+    if response.status_code == 404:
+        response = requests.post(
+            "https://api.getport.io/v1/blueprints",
+            headers=headers,
+            json=blueprint
+        )
+    else:
+        response = requests.put(
+            f"https://api.getport.io/v1/blueprints/{identifier}",
+            headers=headers,
+            json=blueprint
+        )
+
+    response.raise_for_status()
+    return response.json()
+
 if __name__ == "__main__":
-    token = get_access_token(CLIENT_ID, CLIENT_SECRET)
-    print(token)
-    #export_blueprints(token)
-    #export_scorecards(token)
+    access_token = get_access_token(CLIENT_ID, CLIENT_SECRET)
+
+    with open("port-infra/resources/blueprints/service_request.json", "r") as f:
+        blueprint = json.load(f)
+
+    print(f"Upserting blueprint: {blueprint['identifier']}")    
+    
+    upsert_blueprint(access_token, blueprint)
