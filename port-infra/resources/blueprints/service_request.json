@@ -8,7 +8,7 @@
       "request_number": {
         "type": "string",
         "title": "Request Number",
-        "default": "REQST-0001"
+        "default": "REQ-0001"
       },
       "status": {
         "type": "string",
