@@ -1,0 +1,46 @@
+{
+  "identifier": "sonar_qube_analysis",
+  "title": "sonarQubeAnalysis",
+  "icon": "sonarqube",
+  "schema": {
+    "properties": {
+      "branch": {
+        "type": "string",
+        "title": "Branch"
+      },
+      "vulnerabilities": {
+        "type": "number",
+        "title": "Vulnerabilities"
+      },
+      "bugs": {
+        "type": "number",
+        "title": "Bugs"
+      },
+      "coverage": {
+        "type": "number",
+        "title": "Coverage"
+      },
+      "code_smells": {
+        "type": "number",
+        "title": "Code Smells"
+      },
+      "quality_gate": {
+        "type": "string",
+        "enum": [
+          "PASSED",
+          "FAILED"
+        ],
+        "enumColors": {
+          "PASSED": "lightGray",
+          "FAILED": "lightGray"
+        },
+        "title": "Quality Gate"
+      }
+    },
+    "required": []
+  },
+  "mirrorProperties": {},
+  "calculationProperties": {},
+  "aggregationProperties": {},
+  "relations": {}
+}

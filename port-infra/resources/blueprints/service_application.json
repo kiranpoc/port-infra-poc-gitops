@@ -1,0 +1,89 @@
+{
+  "identifier": "service_application",
+  "title": "Service Application",
+  "icon": "Service",
+  "schema": {
+    "properties": {
+      "criticality": {
+        "description": "Service criticality level",
+        "enum": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
+        "enumColors": {
+          "critical": "red",
+          "high": "orange",
+          "low": "turquoise",
+          "medium": "yellow"
+        },
+        "icon": "Alert",
+        "title": "Criticality",
+        "type": "string"
+      },
+      "description": {
+        "type": "string",
+        "title": "Description"
+      },
+      "programming_language": {
+        "type": "string",
+        "title": "Programming Language"
+      },
+      "framework": {
+        "type": "string",
+        "title": "Framework"
+      },
+      "lifecycle": {
+        "type": "string",
+        "enum": [
+          "development",
+          "production",
+          "deprecated"
+        ],
+        "enumColors": {
+          "development": "lightGray",
+          "production": "lightGray",
+          "deprecated": "lightGray"
+        },
+        "title": "Lifecycle"
+      }
+    },
+    "required": []
+  },
+  "mirrorProperties": {},
+  "calculationProperties": {},
+  "aggregationProperties": {},
+  "relations": {
+    "github_repository": {
+      "title": "GitHub Repository",
+      "target": "githubRepository",
+      "required": false,
+      "many": false
+    },
+    "jira": {
+      "title": "Jira",
+      "target": "jiraProject",
+      "required": false,
+      "many": false
+    },
+    "SonarQube": {
+      "title": "SonarQubeAnalysis",
+      "target": "sonar_qube_analysis",
+      "required": false,
+      "many": false
+    },
+    "environments": {
+      "title": "Environments",
+      "target": "environment",
+      "required": false,
+      "many": true
+    },
+    "owner": {
+      "title": "Owner",
+      "target": "_team",
+      "required": false,
+      "many": false
+    }
+  }
+}
